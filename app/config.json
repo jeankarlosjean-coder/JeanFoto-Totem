@@ -1,0 +1,15 @@
+{
+  "senhaAdmin": "1234",
+  "evento": "EVENTO OFFLINE",
+  "modelo": "10x15v",
+  "contagem": 5,
+  "usarMoldura": true,
+  "molduraAtiva": "moldura-eva.png",
+  "impressaoHabilitada": false,
+  "perguntarImpressaoAntes": false,
+  "autoPrint": false,
+  "copias": 3,
+  "qrHabilitado": true,
+  "qrAutomatico": true,
+  "qrTempo": 0
+}

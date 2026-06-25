@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+.screen{display:none;width:100vw;height:100vh}.screen.active{display:block}.black{background:#000}
+.gear{position:fixed;top:14px;left:14px;width:48px;height:48px;border-radius:50%;background:#fff;color:#333;border:4px solid #444;font-size:25px;z-index:10}
+.centerStart,.msgBox,.askBox{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.curved{font-size:38px;transform:rotate(-12deg);font-family:"Comic Sans MS",cursive}
+.touchBtn{width:250px;height:250px;border-radius:50%;border:6px solid #28a1ff;background:#50509a;color:#fff;box-shadow:0 0 0 8px #000,0 0 0 12px #096fc0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.touchBtn span{font-size:48px}.touchBtn b{font-size:72px}.hint{margin-top:30px;color:#777}
+.msgBlue{font-size:45px;color:#20a8ff;font-family:"Comic Sans MS",cursive}.msgGold{font-size:64px;color:#ffb025;font-family:"Comic Sans MS",cursive}.msgWhite{font-size:45px;color:#fff;font-family:"Comic Sans MS",cursive}.smile,.camIcon{font-size:75px;margin-top:25px}
+.askBox h1{font-size:72px;margin:0 0 10px;color:#fff}.askBox p{font-size:26px;color:#aaa;margin:0 0 30px}
+.choiceRow{display:flex;gap:30px}.choice{width:210px;height:120px;border-radius:28px;background:#333;color:#fff;border:6px solid #666;font-size:38px;font-weight:900}.choice.active{background:#fff;color:#111;border-color:#28a1ff;box-shadow:0 0 35px rgba(40,161,255,.8)}
+.cameraScreen.active{display:block}video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);background:#000}.shade{position:fixed;inset:0;background:rgba(0,0,0,.05)}
+.cancel{position:fixed;top:15px;left:15px;width:50px;height:50px;border-radius:50%;background:#fff;color:#333;border:5px solid #444;font-size:38px;z-index:4;padding:0}
+#badge{position:fixed;right:18px;top:18px;width:90px;height:90px;border-radius:50%;background:#fff;color:#222;border:8px solid #444;z-index:4;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
+#touchOverlay{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.72);color:#111;border-radius:30px;padding:35px 60px;font-size:36px;font-weight:900;text-align:center;z-index:3}
+#contador{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;font-size:190px;font-weight:900;text-shadow:0 12px 45px #000}
+.previewWrap{height:100%;display:flex;align-items:center;justify-content:center}.previewWrap img{max-width:72vw;max-height:78vh;background:#fff}
+.round{position:fixed;bottom:35px;width:110px;height:110px;border-radius:50%;background:#fff;color:#333;border:8px solid #444;font-size:72px;padding:0}.round.left{left:35px}.round.right{right:35px}
+.qrContent{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column}.qrText1{color:#5fffe6;font-size:25px;transform:rotate(-4deg);font-family:"Comic Sans MS",cursive}.qrText2{color:#ff397b;font-size:24px;font-family:"Comic Sans MS",cursive}.qrText3{color:#5fffe6;font-size:52px;font-weight:900;margin-bottom:20px;}#qrBox{background:transparent;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;margin-top:20px}#qrBox img{width:340px;height:auto;max-width:340px}.qrTimer{margin-top:25px;color:#999;font-size:20px;font-weight:900}
+.configScreen{background:#eee;color:#444;overflow:auto}.configHeader{height:76px;border-bottom:1px solid #ccc;display:flex;align-items:center;justify-content:center;position:relative}.configHeader h1{font-size:32px;color:#b60000}.configHeader button{position:absolute;right:30px;border-radius:50%;background:#333;color:#fff;width:42px;height:42px;padding:0;font-size:24px}
+.configBody{width:min(820px,94vw);margin:35px auto 95px}.configBody h2{font-size:34px;margin:40px 0 5px;color:#333}.configBody p{font-size:14px;color:#777}.row{min-height:72px;border-bottom:1px solid #d1d1d1;display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center}.icon{width:30px;height:30px;border-radius:50%;background:#7d8b8d;color:white;display:flex;align-items:center;justify-content:center}.row input,.row select{width:330px;padding:8px;border:1px solid #ccc;border-radius:4px;background:#f4f4f4}.row span:last-child{color:#0873d1;font-weight:bold}.switch input{display:none}.switch span{display:block;width:48px;height:24px;background:#777;border-radius:20px;position:relative}.switch span:before{content:"";position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;left:1px;top:1px}.switch input:checked+span{background:#1e88e5}.switch input:checked+span:before{left:25px}
+.templates{border:1px solid #ccc;background:#eee;padding:15px;display:flex;gap:14px;overflow-x:auto;margin:20px 0}.template{width:120px;height:130px;background:#aaa;color:#fff;border:4px solid transparent;padding:5px;font-size:20px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}.template.active{border-color:#1e88e5}
+.save{width:100%;margin-top:25px;background:#d00000;color:white;border:0;border-radius:10px;padding:16px;font-weight:900}.bottomBtns{position:fixed;left:0;right:0;bottom:0;background:#eee;border-top:1px solid #ccc;padding:18px;display:flex;justify-content:center;gap:8px}.bottomBtns button,.bottomBtns a{background:#d00000;color:#fff;width:220px;text-align:center;text-decoration:none;border:0;border-radius:8px;padding:14px;font-weight:900}button,a{cursor:pointer}canvas{display:none}
+
+#welcomeArt{width:100vw;height:100vh;object-fit:cover;display:block;}
+
+.welcomeArt{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  object-fit:cover;
+  cursor:pointer;
+  z-index:1;
+}
+#home .gear{
+  z-index:5;
+}

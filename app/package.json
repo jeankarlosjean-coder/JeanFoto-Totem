@@ -1,0 +1,41 @@
+{
+  "name": "jeanfoto-totem",
+  "version": "1.0.0",
+  "description": "Jean Carlos Fotografia Totem",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1",
+    "qrcode": "^1.5.3",
+    "sharp": "^0.35.2"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.jeanfoto.totem",
+    "productName": "JeanFotoTotem",
+    "asar": false,
+    "files": [
+      "**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "Eventos",
+        "to": "Eventos"
+      },
+      {
+        "from": "Molduras",
+        "to": "Molduras"
+      }
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}

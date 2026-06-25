@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Totem Fotográfico Navegador</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="home" class="screen active black">
+  <button class="gear" onclick="pedirSenhaConfig()">⚙</button>
+  <img src="tela-inicial.png" class="welcomeArt" onclick="preparar()" alt="Tela inicial">
+</section>
+
+<section id="printAsk" class="screen black">
+  <div class="askBox">
+    <h1>Deseja imprimir?</h1>
+    <p>Escolha antes da foto</p>
+    <div class="choiceRow">
+      <button id="choiceYes" class="choice active" onclick="setPrint(true)">SIM</button>
+      <button id="choiceNo" class="choice" onclick="setPrint(false)">NÃO</button>
+    </div>
+    <div class="hint">← / → escolhe • ENTER confirma</div>
+  </div>
+</section>
+
+<section id="msg1" class="screen black"><div class="msgBox"><div class="msgBlue">você está</div><div class="msgGold">Sensacional!</div><div class="smile">😍</div></div></section>
+<section id="msg2" class="screen black"><div class="msgBox"><div class="msgGold">SORRIA!</div><div class="msgBlue">você será</div><div class="msgWhite">fotografado</div><div class="camIcon">📷</div></div></section>
+
+<section id="camera" class="screen cameraScreen">
+  <video id="video" autoplay playsinline></video>
+  <div class="shade"></div>
+  <button class="cancel" onclick="cancelar()">×</button>
+  <div id="badge">1/1</div>
+  <div id="touchOverlay" onclick="sessao()">Toque na tela<br>para continuar</div>
+  <div id="contador"></div>
+</section>
+
+<section id="previewScreen" class="screen black">
+  <div class="previewWrap">
+    <canvas id="originalCanvas"></canvas>
+    <canvas id="finalCanvas"></canvas>
+    <img id="preview">
+  </div>
+
+</section>
+
+<section id="qrScreen" class="screen black">
+  <div class="qrContent">
+    <div class="qrText1">APONTE A CÂMERA DO CELULAR</div>
+    <div class="qrText2">para o</div>
+    <div class="qrText3">QR CODE!</div>
+    <div id="qrBox">Gerando...</div>
+    <div id="qrTimer" class="qrTimer"></div>
+  </div>
+  <button class="round right" onclick="finalizar()">✓</button>
+</section>
+
+<section id="config" class="screen configScreen">
+  <div class="configHeader"><h1>CONFIGURAÇÕES</h1><button onclick="ir('home')">×</button></div>
+  <div class="configBody">
+    <h2>GERAL</h2>
+    <div class="row"><span class="icon">📁</span><b>Evento</b><input id="evento"></div>
+    <div class="row"><span class="icon">🔒</span><b>Senha do F1</b><input id="senhaAdmin" type="password"></div>
+    <div class="row"><span class="icon">🖥</span><b>Servidor QR Offline</b><span id="server">...</span></div>
+
+    <h2>MOLDURAS</h2>
+    <div class="row"><span class="icon">🖼</span><b>Usar moldura</b><label class="switch"><input id="usarMoldura" type="checkbox" checked><span></span></label></div>
+    <div class="row"><span class="icon">📂</span><b>Inserir moldura manual</b><input type="file" id="uploadMoldura" accept="image/png"></div>
+    <div class="row"><span class="icon">🎞</span><b>Moldura atual</b><select id="molduraAtiva"></select></div>
+
+    <h2>IMPRESSÃO</h2>
+    <div class="row"><span class="icon">🖨</span><b>Habilitar impressão</b><label class="switch"><input id="impressaoHabilitada" type="checkbox" checked><span></span></label></div>
+    <div class="row"><span class="icon">❓</span><b>Perguntar antes se quer imprimir</b><label class="switch"><input id="perguntarImpressao" type="checkbox" checked><span></span></label></div>
+    <div class="row"><span class="icon">⚡</span><b>Impressão automática</b><label class="switch"><input id="autoPrint" type="checkbox"><span></span></label></div>
+    <div class="row"><span class="icon">🔢</span><b>Número de cópias</b><select id="copias"><option>1</option><option>2</option><option>3</option></select></div>
+
+    <h2>QR CODE</h2>
+    <div class="row"><span class="icon">▣</span><b>Habilitar QR Code</b><label class="switch"><input id="qrHabilitado" type="checkbox" checked><span></span></label></div>
+    <div class="row"><span class="icon">📲</span><b>Mostrar QR automático</b><label class="switch"><input id="qrAutomatico" type="checkbox" checked><span></span></label></div>
+    <div class="row"><span class="icon">⏱</span><b>Tempo na tela do QR</b><select id="qrTempo"><option value="0">Até confirmar</option><option value="10">10s</option><option value="20">20s</option><option value="30">30s</option></select></div>
+
+    <h2>TAMANHO DAS FOTOS</h2>
+    <p>O convidado não vê essa escolha. Só o administrador muda aqui.</p>
+    <div class="templates">
+      <button class="template active" data-modelo="10x15v" onclick="setFormato('10x15v')"><b>10x15</b><small>Vertical</small></button>
+      <button class="template" data-modelo="tirinha3" onclick="setFormato('tirinha3')"><b>1<br>2<br>3</b><small>Tirinha 3</small></button>
+      <button class="template" data-modelo="tirinha4" onclick="setFormato('tirinha4')"><b>1<br>2<br>3<br>4</b><small>Tirinha 4</small></button>
+    </div>
+<div class="row">
+  <span class="icon">📷</span>
+  <b>Câmera</b>
+  <select id="cameraSelect">
+    <option value="">Automática</option>
+  </select>
+</div>
+    <div class="row"><span class="icon">⏱</span><b>Contagem</b><select id="contagem"><option value="3">3 segundos</option><option value="5">5 segundos</option><option value="10">10 segundos</option></select></div>
+
+    <h2>RELATÓRIO</h2>
+    <div class="row"><span class="icon">📸</span><b>Fotos tiradas</b><span id="relFotos">0</span></div>
+    <div class="row"><span class="icon">🖨</span><b>Impressões</b><span id="relImpressoes">0</span></div>
+
+    <button class="save" onclick="salvarConfig()">SALVAR</button>
+    <div class="bottomBtns"><button onclick="ir('home')">Modo Cabine</button><a href="/galeria" target="_blank">Galeria</a><button onclick="limpar()">Limpar Fotos</button></div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
